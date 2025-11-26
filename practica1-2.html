@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title> Yo y mis viajes </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" type="text/css" href="formato.css">
+        <script type="text/javascript" src="comandos.js"></script>
+    </head>
+
+    <body>
+        <header>
+            Yo y mis viajes   
+            <div class="derecha"> 
+                <img src="logo.jpg" alt="Logotipo" width="30">
+                <select id="idioma" name="idioma">
+                    <option value="Eng">English</option>
+                    <option value="Esp">Espa&ntilde;ol</option>
+                </select>
+            </div>
+        </header>
+
+        <article>
+            <div id="registro" class="cols-s-10 col-6">
+                <h2>Registro</h2>
+                <label>Informaci&oacute;n personal</label>
+                <!--Con una funcion, comprobamos que el usuario rellene con datos validos y en caso contrario, no podra enviar el formulario-->
+                <form onsubmit="return validar();" method="post" action="practica1-3.html">
+                    <div class="cont col-s-7 col-4">
+                        <input type="text" name="nombre" id="nombre" placeholder="Nombre" required>
+                    </div>
+                    <div class="cont col-s-7 col-9">
+                        <input type="text" name="apellidos" id="apellidos" placeholder="Apellidos" required>
+                    </div>
+                    <input type="email" name="correo" id="correo" placeholder="Correo electr&oacute;nico" required>
+                    <br>
+                    <input type="email" name="confirmarCorreo" id="confirmarCorreo" placeholder="Confirmar Correo" required>
+                    <br>
+                    <label>Fecha de nacimiento</label>
+                    <br>
+                    <div class="cont col-s-7 col-7">
+                        <input type="date" name="fechaNacimiento" required> 
+                    </div>
+                    <div class="cont col-s-7 col-7">
+                        <img src="avatar.png" alt="Avatar" width="25" id="avatar">
+                        <label for="cargaImagen">Selecciona una imagen</label>
+                        <input type="file" name="cargaImagen" id="cargaImagen" accept="image/*" onchange="cambiarImagen(this)">
+                        <!--Para carga una imagen, usamos una funcion que la guarde en sessionStorage para poder recuperarla en la siguiente pagina-->
+                    </div>
+                    <div class="cont col-s-11 col-7">
+                        <input type="text" name="login" placeholder="Login" id="loginR" required oninput="guardarUser()">
+                        <!--De forma analoga, guardamos el nombre de usuario que se ha introducido-->
+                    </div>
+                    <div class="cont col-s-11 col-7">
+                        <input type="password" name="password" placeholder="Password" id="passwordR" required>
+                    </div>
+                    <div class="centro">
+                        <input class="checkbox" type="checkbox" name="aceptoPolitica" required>
+                        <a href="www.google.es">Acepto la pol&iacute;tica de privacidad</a>
+                        <br>
+                        <button type="submit" class="centro" onclick="">Guardar datos y acceder</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="cookies" class="col-s-10 col-6">
+                <h2>Pol&iacute;tica de cookies</h2>
+                <p>En Yo y mis viajes, utilizamos cookies para mejorar su experiencia de navegación, 
+                    personalizar contenido, ofrecer funciones adicionales y analizar nuestro tr&aacute;fico. 
+                    Algunas cookies son esenciales para el funcionamiento del sitio, mientras que otras
+                    nos permiten recordar sus preferencias y mejorar la funcionalidad. Tambi&eacute;n usamos 
+                    cookies para mostrar anuncios personalizados y compartir contenido en redes sociales. 
+                    Puede gestionar o desactivar las cookies en cualquier momento desde la configuraci&oacute;n 
+                    de su navegador, pero tenga en cuenta que algunas funciones del sitio pueden verse 
+                    afectadas.</p>
+            </div>
+        </article>
+
+        <footer>
+            @ 2024 YoYMisViajes - Todas los Derechos Reservados
+            <a href="https://www.facebook.com/">
+                <img src="redes-sociales1.jpg" alt="facebook" width="30">
+            </a>
+            <a href="https://www.instagram.com/">
+                <img src="redes-sociales2.jpg" alt="instagram" width="30">
+            </a>
+            <a href="https://www.twitter.com/">
+                <img src="redes-sociales3.jpg" alt="twitter" width="30">
+            </a>
+            <a href="https://www.linkedin.com/">
+                <img src="redes-sociales4.jpg" alt="linkedin" width="30">
+            </a>
+        </footer>
+    </body>
+</html>

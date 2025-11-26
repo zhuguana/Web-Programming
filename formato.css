@@ -1,0 +1,204 @@
+body {
+    background-color: honeydew;
+    font-size: larger;
+}
+
+header {
+    clear: both;
+    float: left;
+    border: 2px solid seagreen;
+    padding: 1%;
+    margin: 1% auto;
+    background-color: white;
+    width: 98%;
+}
+footer {
+    clear: both;
+    text-align: center;
+    float: left;
+    border: 2px solid seagreen;
+    padding: 1%;
+    margin: 1% auto;
+    background-color: white;
+    width: 98%;
+}
+
+img {
+    vertical-align: middle;
+}
+
+h2{
+    font-size: xx-large;
+    text-align: center;
+}
+
+button {
+    font-size: large;
+    border: solid seagreen;
+    background-color: honeydew;
+}
+
+input {
+    font-size: large;
+    width: 100%;
+}
+
+select {
+    font-size: large;
+}
+
+span {
+    font-weight: bold;
+    font-size: medium;
+}
+
+textarea {
+    width: 60%;
+}
+
+.derecha {
+    float: right;
+}
+
+.centro {
+    text-align: center;
+}
+
+.top {
+    width: 100%;
+}
+
+.left {
+    float: left;
+    
+}
+
+.right {
+    float: right;
+}
+
+.bottom {
+    width: 100%;
+    clear: both;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[class*="col-"] {
+    float: left;
+    border: 2px solid seagreen;
+    padding: 2%;
+    margin: 1%;
+    background-color: white;
+    vertical-align: middle;
+}
+
+@media only screen and (max-width: 600px) {
+    /* For mobiles: */
+    [class*="col-"] {
+        width: 96%;
+    }
+    .col-s-2 {width: 50%;}
+    .col-s-4 {width: 50%;}
+    .col-s-7 {width: 100%;}
+    .col-s-11 {width: 100%;}
+}
+
+@media only screen and (min-width: 600px) {
+    /* For tablets: */
+    .col-s-1{width: 24%;}
+    .col-s-2{width: 25%;}
+    .col-s-3{width: 32%;}
+    .col-s-4{width: 33.33%;}
+    .col-s-5{width: 45%;}
+    .col-s-6{width: 48%;}
+    .col-s-7{width: 50%;}
+    .col-s-8{width: 64%;}
+    .col-s-9{width: 66.66%;}
+    .col-s-10{width: 96%;}
+    .col-s-11{width: 100%;}
+}
+
+@media only screen and (min-width: 768px) {
+    /* For desktop: */
+    .col-1{width: 24%;}
+    .col-2{width: 25%;}
+    .col-3{width: 32%;}
+    .col-4{width: 33.33%;}
+    .col-5{width: 45%;}
+    .col-6{width: 48%;}
+    .col-7{width: 50%;}
+    .col-8{width: 64%;}
+    .col-9{width: 66.66%;}
+    .col-10{width: 96%;}
+    .col-11{width: 100%;}
+} 
+
+button.centro {
+    font-size: large;
+    display: block;
+    margin: 0 auto;
+}
+
+button.g {
+    border: 1px solid #a5a5a5;
+    border-radius: 2px;
+}
+
+button.g:hover {
+    background-color: seagreen;
+}
+
+.cont {
+    border: 0px;
+    padding: 0%;
+    margin:0%;
+}
+
+.checkbox {
+    width: 5%;
+}
+
+.punt {
+    width: 10%;
+}
+
+.comentario {
+    font-size: small;
+    float: left;
+    width: 33%;
+}
+
+.comentario2 {
+    float: right;
+    width: 66%;
+}
+
+.foto {
+    width: 20%;
+}
+
+.stars {
+    width: 40%;
+}
+
+#imgcarrusel {
+    width: 80%;
+}
+
+#cookies {
+    text-align: justify;
+}
+
+#logout {
+    width: 23%;
+}
+
+#buscar {
+    font-size: large;
+    border: solid seagreen;
+    background-color: honeydew;
+}
+

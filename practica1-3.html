@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title> Yo y mis viajes </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" type="text/css" href="formato.css">
+        <script type="text/javascript" src="comandos.js"></script>
+    </head>
+    
+    <!--Queremos que al abrir la pagina se carguen los datos del usuario si previamente se ha registrado y las experiencias aparezcan ocultadas-->
+    <body onload="ocultarExperiencias(); cargarDatos()">
+        <header>
+            Yo y mis viajes     
+                <div class="right">
+                    <img src="logo.jpg" alt="Logotipo" width="30">
+                    <img src="avatar.png" alt="avatar" width="30" id="avatar">
+                    <span id="loginR">User</span>
+                    <button id="logout" type="button" onclick="logout()">Logout</button>
+                    <!--Al cerrar sesion volveremos a la primera pagina de la web-->
+                    <select id="idioma" name="idioma">
+                        <option value="Eng">English</option>
+                        <option value="Esp">Espa&ntilde;ol</option>
+                </select>
+            </div>
+        </header>
+        <!--En el lateral izquierdo, se podra ver una seccion de enlaces-->
+        <aside id="enlaces" class="col-s-10 col-1">
+            <h2>Enlaces de inter&eacute;s</h2>
+            <nav>
+                <div class="cont col-s-2 col-11">
+                    <img src="favoritos.png" alt="Favoritos" width="30">
+                    <a href="/action_page.php">Favoritos</a>
+                </div>
+                <div class="cont col-s-2 col-11">
+                    <img src="novedades.png" alt="Novedades" width="30">
+                    <a href="/action_page.php">Novedades</a>
+                </div>
+                <div class="cont col-s-2 col-11">
+                    <img src="contacto.jpg" alt="Contacto" width="30">
+                    <a href="/action_page.php">Cont&aacute;ctanos</a>
+                </div>
+                <div class="cont col-s-2 col-11">
+                    <img src="pregunta.jpg" alt="FAQ" width="30">
+                    <a href="/action_page.php">FAQ</a>
+                </div>
+            </nav>
+        </aside>
+
+        <article>
+            <!--Las categorias serviran para mostrar la experiencia que esta buscando el usuario-->
+            <section id="categorias" class="col-s-10 col-1">
+                <h2>Categor&iacute;as</h2>
+                <form method="post">
+                    <div class="cont col-s-4 col-11">
+                        <input class="checkbox" type="checkbox" id="italia">Italia <br>
+                    </div>
+                    <div class="cont col-s-4 col-11">
+                        <input class="checkbox" type="checkbox" id="baltico">Mar Báltico <br>
+                    </div>
+                    <div class="cont col-s-4 col-11">
+                        <input class="checkbox" type="checkbox" id="peru">Perú <br>
+                    </div>
+                    <div class="cont col-s-4 col-11">
+                        <input class="checkbox" type="checkbox" id="asia">Destinos asiáticos <br>
+                    </div>
+                    <div class="cont col-s-4 col-11">
+                        <input class="checkbox" type="checkbox" id="eeuu">Estados Unidos <br>
+                    </div>
+                    <div class="cont col-s-4 col-11">
+                        <input class="checkbox" type="checkbox" id="africa">Sabana africana <br>
+                    </div>
+                    <div class="cont col-s-7 col-11">
+                        <input type="text" name="busqueda" id="busqueda" placeholder="Londres">
+                    </div>
+                    <div class="cont col-s-7 col-11">
+                        <button class="cont col-s-7 col-11" id="buscar" type="button" onclick="buscarExperiencias()">Buscar experiencia</button> 
+                    </div>
+                </form>
+            </section>
+            
+            <!--Las experiencias apareceran ocultas hasta que el usuario realice una busqueda-->
+            <section id="publicaciones" class="col-s-10 col-5">
+                <h2>Publicaciones</h2>
+                <div class="col-s-11 col-11">
+                    <input type="hidden" class="italia">
+                    <div class="top">
+                        <img src="roma.jpg" alt="Roma" class="left foto">
+                        <span class="left">Escapada a Roma</span>
+                        <img src="star5.jpg" alt="estrellas" id="imgPuntuacionRoma" class="right stars">
+                    </div>
+                    <div class="bottom">
+                        <p class="comentario" id="comentariosRoma"> Comentarios:</p>
+                        <p class="comentario2">
+                            <textarea placeholder="Pon tu comentario" id="comentarioRoma"></textarea>
+                            <input class="punt" type="number" max="5" min="1" id="puntuacionRoma" value="5"> 
+                            <button type="button" class="g" onclick="calificarRoma('Roma')"><img src="guardar.png" alt="guardar" width="15"></button>
+                        </p>
+                    </div>
+                </div>
+
+                <br>
+
+                <div class="col-s-11 col-11">
+                    <input type="hidden" class="baltico">
+                    <div class="top">
+                        <img src="crucero.jpg" alt="crucero" class="left foto">
+                        <span class="left">Crucero por el B&aacute;ltico</span>
+                        <img src="star5.jpg" alt="estrellas" id="imgPuntuacionCrucero" class="right stars">
+                    </div>
+                    <div class="bottom">
+                        <p class="comentario" id="comentariosCrucero"> Comentarios:</p>
+                        <p class="comentario2">
+                            <textarea placeholder="Pon tu comentario" id="comentarioCrucero"></textarea>
+                            <input class="punt" type="number" max="5" min="1" id="puntuacionCrucero" value="5">
+                            <button type="button" class="g" onclick="calificarCrucero('Crucero')"><img src="guardar.png" alt="guardar" width="15"></button>
+                        </p>
+                    </div>
+                </div>
+
+                <br>
+
+                <div class="col-s-11 col-11">
+                    <input type="hidden" class="peru">
+                    <div class="top">
+                        <img src="MachuPicchu.jpg" alt="Machu Picchu" class="left foto">
+                        <span class="left">Descubriendo Machu Picchu</span>
+                        <img src="star5.jpg" alt="estrellas" id="imgPuntuacionMachu" class="right stars">
+                    </div>
+                    <div class="bottom">
+                        <p class="comentario" id="comentariosMachu"> Comentarios:</p>
+                        <p class="comentario2">
+                            <textarea placeholder="Pon tu comentario" id="comentarioMachu"></textarea>
+                            <input class="punt" type="number" max="5" min="1" id="puntuacionMachu" value="5">
+                            <button type="button" class="g" onclick="calificarMachu('Machu')"><img src="guardar.png" alt="guardar" width="15"></button>
+                            <!--Definimos una funcion que muestre la puntuacion media de los comentarios que se van guardando-->
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </article>
+
+        <footer>
+            @ 2024 YoYMisViajes - Todas los Derechos Reservados
+            <a href="https://www.facebook.com/">
+                <img src="redes-sociales1.jpg" alt="facebook" width="30">
+            </a>
+            <a href="https://www.instagram.com/">
+                <img src="redes-sociales2.jpg" alt="instagram" width="30">
+            </a>
+            <a href="https://www.twitter.com/">
+                <img src="redes-sociales3.jpg" alt="twitter" width="30">
+            </a>
+            <a href="https://www.linkedin.com/">
+                <img src="redes-sociales4.jpg" alt="linkedin" width="30">
+            </a>
+        </footer>
+    </body>
+</html>

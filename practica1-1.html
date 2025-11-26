@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title> Yo y mis viajes </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" type="text/css" href="formato.css">
+        <script type="text/javascript" src="comandos.js"></script>
+    </head>
+
+    <body>
+        <header>
+            Yo y mis viajes   
+            <div class="derecha">  
+                <img src="logo.jpg" alt="Logotipo" width="30">
+                <select id="idioma" name="idioma">
+                    <option value="Eng">English</option>
+                    <option value="Esp">Español</option>
+                </select>
+            </div>
+        </header>
+
+        <article>
+            <div id="acceso" class="col-s-10 col-3">
+                <h2>Acceso</h2>
+                <p>Introduce tus datos de acceso</p>
+                <form method="post">
+                    <label id="login">Login</label>
+                    <input type="text" id="loginL" name="login">
+                    <br>
+                    <label id="passw">Password</label>
+                    <input type="password" id="passwordL" name="passw">
+                    <br>
+                    <input class="checkbox" type="checkbox" id="recordar" name="recordar" value="recordar">
+                    <label for="recordar">Recordar credenciales</label>
+                    <br>
+                    <button type="button" onclick="acceder()" class="centro">Iniciar sesi&oacute;n</button>
+                    <!--Si el ususario introduce unas credenciales validas, podra acceder directamente a la pagina de contenidos-->
+                </form> 
+                <br>
+                <hr>
+                <p>Si no tienes cuenta ¡reg&iacute;strate!</p>
+                <form action="practica1-2.html">
+                    <button type="submit" class="centro">Registro</button>
+                </form>
+            </div>
+
+            <div id="bienvenida" class="col-s-10 col-8">
+                <h2>¡Bienvenido!</h2>
+                <p>Accede a nuestro sitio y conoce de primera mano las valoraciones sobre los viajes y experiencias más apasionantes</p>
+                <p>Si no dispones de cuenta, reg&iacute;strate de manera gratuita</p>
+                <div class="centro">
+                    <button type="button" onclick="decrementa()">&lt;</button>
+                    <img src="img1.jpg" alt="Excursi&oacute;n" id="imgcarrusel">
+                    <button type="button" onclick="incrementa()">></button>
+                    <!--Empleamos dos funciones para definir los botones del carrusel, que de forma automatica tambien ira pasando-->
+                </div>
+            </div>
+        </article>
+
+        <footer>
+            @ 2024 YoYMisViajes - Todas los Derechos Reservados
+            <a href="https://www.facebook.com/">
+                <img src="redes-sociales1.jpg" alt="facebook" width="30">
+            </a>
+            <a href="https://www.instagram.com/">
+                <img src="redes-sociales2.jpg" alt="instagram" width="30">
+            </a>
+            <a href="https://www.twitter.com/">
+                <img src="redes-sociales3.jpg" alt="twitter" width="30">
+            </a>
+            <a href="https://www.linkedin.com/">
+                <img src="redes-sociales4.jpg" alt="linkedin" width="30">
+            </a>
+        </footer>
+
+    </body>
+</html>
